@@ -1,28 +1,30 @@
-# EFBoilerplate documentation
+# EFBoilerplate: documentation
 
-This folder holds the project documentation. It follows the docs-as-code approach: the docs are Markdown files in the repo, next to the code they describe.
+EFBoilerplate is a `dotnet new` template for an ASP.NET Core MVC app with Entity Framework Core and SQL Server. It has product CRUD pages, and it is used to start new projects. The main technologies are .NET 10, ASP.NET Core MVC, EF Core and SQL Server in Docker.
 
-## What is here
+## The five pillars
 
-| Folder or file | Holds |
-|----------------|-------|
-| [architecture/](architecture/README.md) | The architecture docs, in 12 arc42 sections. Start with the [arc42 index](architecture/README.md). |
-| [adr/](adr/README.md) | Architecture decision records. [Index](adr/README.md) and [template](adr/template.md). |
-| [requirements/traceability-matrix.md](requirements/traceability-matrix.md) | Requirements traceability matrix: each requirement, its design, code, tests and status. |
+| # | Pillar | What it answers | Start here |
+|---|--------|-----------------|------------|
+| 1 | Docs as Code | How these docs are written, reviewed and kept current | [01-docs-as-code](01-docs-as-code/README.md) |
+| 2 | arc42 | The whole architecture, in 12 standard sections | [02-arc42](02-arc42/README.md) |
+| 3 | C4 model | Architecture diagrams: context, containers, components, code | [03-c4-model](03-c4-model/README.md) |
+| 4 | ADR (MADR) | Why each significant technical decision was made | [04-adr](04-adr/README.md) |
+| 5 | RTM | Requirement, design, code and test, and the gaps | [05-rtm](05-rtm/README.md) |
 
-The top-level [README](../README.md) explains how to install and use the template.
+## Where to start
 
-## Docs as code
+| You are... | Read |
+|------------|------|
+| New to the project | [arc42 §1 Introduction](02-arc42/01-introduction-and-goals.md), then [C4 Level 1](03-c4-model/01-system-context.md) and [Level 2](03-c4-model/02-container.md) |
+| About to change the code | [Docs as Code guide](01-docs-as-code/README.md) and [ADR index](04-adr/README.md) |
+| Reviewing or testing | [Traceability matrix](05-rtm/README.md) |
+| Running or deploying it | [arc42 §7 Deployment view](02-arc42/07-deployment-view.md) |
 
-These rules apply to every change in this repo.
+The top-level [README](../README.md) explains how to install the template and create a project.
 
-1. **Docs live in the repo.** They sit next to the code. Write them as Markdown, with Mermaid diagrams for structure and flow.
-2. **Docs change in the same pull request as the code.** A change to a controller, model, configuration or package that changes what the docs say must update the docs in that pull request.
-3. **New architectural decisions get a new ADR.** Use [template.md](adr/template.md) and the next free number. Do not rewrite an accepted ADR. To change a decision, write a new ADR that supersedes the old one, and mark the old one as superseded.
-4. **The traceability matrix gets a row for every new requirement.** Add the requirement, its source, its design link, its code paths and its tests. Use the `FR-` prefix for functional requirements and `NFR-` for non-functional ones.
-5. **Only real paths in backticks.** Every backticked path in the docs must exist in the repo.
-6. **No secrets in docs.** Name environment variables and settings, but never give their values.
+## Status
 
-## Current state
-
-The docs were reconstructed from the code on 2026-12-05. The repo has no test project, no CI workflow and no Dockerfile. Nothing was run to produce these docs. Where the README and the code disagree, the docs follow the code, and the difference is listed in [arc42 §11](architecture/11-risks-and-technical-debt.md).
+| Generated | Commit | Scope |
+|-----------|--------|-------|
+| 2026-12-06 | `c0312c1` | Whole repository, in the five-pillar layout. Migrated from the 2026-12-05 layout (arc42 in `architecture/`, ADRs in `adr/`, RTM in `requirements/`). |
